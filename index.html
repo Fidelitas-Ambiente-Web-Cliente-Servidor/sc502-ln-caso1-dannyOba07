@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Ficticio</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <header>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#">La Mesa Dorada</a>
+
+        <div>
+          <a class="nav-link" href="#menu">Menú</a>
+          <a class="nav-link" href="#reservas">Reservas</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="seccion-principal">
+      <div class="container text-center">
+        <h1>Restaurante La Mesa Dorada</h1>
+        <p>
+          Disfrutá de entradas, platos fuertes y postres preparados con ingredientes frescos.
+        </p>
+      </div>
+    </section>
+
+    <section id="menu" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-3">Menú del Restaurante</h2>
+        <p class="text-center">
+          Seleccione una categoría para ver los platillos disponibles.
+        </p>
+
+        <div class="text-center mb-4">
+          <button id="btnTodos" class="btn boton-filtro activo">Todos</button>
+          <button id="btnEntradas" class="btn boton-filtro">Entradas</button>
+          <button id="btnPlatos" class="btn boton-filtro">Platos Fuertes</button>
+          <button id="btnPostres" class="btn boton-filtro">Postres</button>
+        </div>
+
+        <div id="contenedor-menu" class="row">
+          <!-- Las cards se crean desde JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <section id="reservas" class="py-5 seccion-reservas">
+      <div class="container">
+        <h2 class="text-center mb-3">Formulario de Reservas</h2>
+        <p class="text-center">
+          Complete la información para registrar una reserva.
+        </p>
+
+        <form id="form-reserva" class="formulario-reserva">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre completo</label>
+            <input type="text" id="nombre" class="form-control">
+            <p id="error-nombre" class="error-campo"></p>
+          </div>
+
+          <div class="mb-3">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <input type="email" id="correo" class="form-control">
+            <p id="error-correo" class="error-campo"></p>
+          </div>
+
+          <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha de reserva</label>
+            <input type="date" id="fecha" class="form-control">
+            <p id="error-fecha" class="error-campo"></p>
+          </div>
+
+          <div class="mb-3">
+            <label for="hora" class="form-label">Hora</label>
+            <select id="hora" class="form-select">
+              <option value="">Seleccione una hora</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00</option>
+            </select>
+            <p id="error-hora" class="error-campo"></p>
+          </div>
+
+          <div class="mb-3">
+            <label for="personas" class="form-label">Número de personas</label>
+            <input type="number" id="personas" class="form-control">
+            <p id="error-personas" class="error-campo"></p>
+          </div>
+
+          <div class="mb-3">
+            <label for="comentarios" class="form-label">Comentarios</label>
+            <textarea id="comentarios" class="form-control"></textarea>
+          </div>
+
+          <button type="submit" id="btn-reservar" class="btn btn-primary" disabled>
+            Registrar reserva
+          </button>
+
+          <p id="mensaje-confirmacion"></p>
+
+        </form>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Reservas registradas</h2>
+
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Personas</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabla-reservas">
+              <!-- Las reservas se agregan desde JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="resumen-reservas" class="resumen-reservas">
+          <p>Total de reservas registradas: 0</p>
+          <p>Total de personas esperadas: 0</p>
+          <p>Reserva con mayor número de personas: 0</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Restaurante La Mesa Dorada</p>
+    <p>San José, Costa Rica</p>
+    <p>Facebook | Instagram | TikTok</p>
+  </footer>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

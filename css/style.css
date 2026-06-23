@@ -1,0 +1,228 @@
+:root {
+  /* ─── Paleta de colores ─────────────────────────
+     TODO: Podés cambiar estos valores para personalizar
+     el tema de tu restaurante
+  ─────────────────────────────────────────────── */
+  --color-primario:    #2C3E50;
+  --color-secundario:  #E67E22;
+  --color-fondo:       #FAF8F5;
+  --color-texto:       #333333;
+  --color-claro:       #FFFFFF;
+  --color-reserva-vip: #FFF3CD; /* fondo para grupos de 6+ personas */
+
+  --fuente-titulo: 'Playfair Display', serif;
+  --fuente-cuerpo: 'Lato', sans-serif;
+}
+
+/* ─── RESET Y BASE ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* ─── MENU SUPERIOR ─── */
+
+header {
+  background-color: var(--color-primario);
+}
+
+.navbar {
+  background-color: var(--color-primario);
+}
+
+.navbar-brand {
+  color: var(--color-claro);
+  font-family: var(--fuente-titulo);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.navbar-brand:hover {
+  color: var(--color-secundario);
+}
+
+.nav-link {
+  color: var(--color-claro);
+  display: inline-block;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--color-secundario);
+}
+
+/* ─── seccion principal ─── */
+
+.seccion-principal {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+  padding: 70px 20px;
+}
+
+.seccion-principal h1 {
+  font-family: var(--fuente-titulo);
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.seccion-principal p {
+  font-size: 18px;
+}
+
+/* ─── FILTROS ─── */
+
+.boton-filtro {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  margin: 5px;
+}
+
+.boton-filtro:hover {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+
+.boton-filtro.activo {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+
+/* ─── CARDS DEL MENU ─── */
+
+.card-plato {
+  background-color: var(--color-claro);
+  border: 1px solid var(--color-secundario);
+  padding: 20px;
+  margin-bottom: 20px;
+  height: 100%;
+}
+
+.card-plato h3 {
+  font-family: var(--fuente-titulo);
+  color: var(--color-primario);
+  margin-bottom: 10px;
+}
+
+.card-plato p {
+  margin-bottom: 8px;
+}
+
+.card-plato .precio {
+  color: var(--color-secundario);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.card-plato .categoria {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  display: inline-block;
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+.imagen-plato {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* ─── FORMULARIO ─── */
+
+.seccion-reservas {
+  background-color: var(--color-claro);
+}
+
+.formulario-reserva {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-secundario);
+  padding: 25px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+.error-campo {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+  min-height: 20px;
+}
+
+#mensaje-confirmacion {
+  color: green;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* ─── TABLA ─── */
+
+.table thead {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+
+.fila-reserva {
+  background-color: var(--color-claro);
+}
+
+.reserva-grande {
+  background-color: var(--color-reserva-vip);
+}
+
+/* ─── RESUMEN ─── */
+
+.resumen-reservas {
+  background-color: var(--color-claro);
+  border: 1px solid var(--color-secundario);
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.resumen-reservas p {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* ─── FOOTER ─── */
+
+footer {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  text-align: center;
+  padding: 25px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+/* ─── RESPONSIVE ─── */
+
+@media (max-width: 700px) {
+  .seccion-principal h1 {
+    font-size: 32px;
+  }
+
+  .nav-link {
+    display: block;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .formulario-reserva {
+    padding: 15px;
+  }
+}
